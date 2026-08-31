@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mauricio Rusinque · Presentación personal</title>
+  <meta name="description" content="Página de presentación personal de Mauricio Rusinque: quién es, sus habilidades, proyectos y forma de contacto.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!--
+    Este enlace es para quienes navegan con el teclado (sin mouse) o con
+    un lector de pantalla. Es lo primero que se puede seleccionar en la
+    página, y lleva directo al contenido principal sin tener que pasar
+    antes por todos los enlaces del menú. Normalmente no se ve, pero
+    aparece al seleccionarlo con el teclado (ver styles.css).
+  -->
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <!--
+    La parte de arriba de la página: el nombre del sitio y el menú
+    de navegación.
+  -->
+  <header class="site-header">
+    <p class="logo">Mauricio Rusinque</p>
+
+    <!--
+      El menú principal, con los enlaces a cada parte de la página. Le
+      di un nombre (más abajo, en el pie de página, hay otro menú
+      para las redes sociales) para que alguien que use un lector de
+      pantalla pueda distinguir uno del otro.
+    -->
+    <nav aria-label="Navegación principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!--
+    Aquí empieza el contenido principal de la página. El id "contenido-principal" es justo a donde lleva el enlace
+    de salto que puse arriba del todo.
+  -->
+  <main id="contenido-principal">
+
+    <!-- SECCIÓN 1: presentación / hero -->
+    <section id="inicio" aria-labelledby="titulo-inicio">
+      <div class="hero">
+        <img
+          src="assets/foto-perfil.jpg"
+          alt="Foto de Mauricio Rusinque sonriendo en una calle de Bogotá, con gorra y chaqueta, frente al Museo Nacional"
+          width="160" height="160"
+          class="foto-perfil">
+        <div>
+          <h1 id="titulo-inicio">Hola, soy Mauricio Rusinque</h1>
+          <p>
+            Estudiante y entusiasta del desarrollo web. Esta página es un
+            ejemplo de presentación personal construido con HTML5 semántico
+            y buenas prácticas de accesibilidad, pensado para reclutadores,
+            compañeros de estudio y cualquier persona que quiera conocer un
+            poco sobre mi trabajo.
+          </p>
+          <a class="boton" href="#contacto">Escríbeme</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: sobre mí -->
+    <section id="sobre-mi" aria-labelledby="titulo-sobre-mi">
+      <h2 id="titulo-sobre-mi">Sobre mí</h2>
+      <article>
+        <h3 class="visualmente-oculto">Mi historia</h3>
+        <p>
+          Soy una persona curiosa, me gusta resolver problemas y aprender
+          herramientas nuevas. Actualmente estoy enfocado en fortalecer mis
+          bases de HTML, CSS y buenas prácticas de accesibilidad web, para
+          construir sitios que cualquier persona pueda usar sin importar
+          cómo navegue por internet.
+        </p>
+      </article>
+
+      <!--
+        Un dato extra relacionado con esta sección, pero que no forma
+        parte del texto principal de "Sobre mí".
+      -->
+      <aside aria-labelledby="titulo-dato">
+        <h3 id="titulo-dato">Dato curioso</h3>
+        <p>Este sitio fue construido siguiendo la especificación HTML5 y validado con el W3C Markup Validation Service.</p>
+      </aside>
+    </section>
+
+    <!-- SECCIÓN 3: habilidades -->
+    <section id="habilidades" aria-labelledby="titulo-habilidades">
+      <h2 id="titulo-habilidades">Habilidades</h2>
+      <ul class="lista-habilidades">
+        <li>HTML5 semántico</li>
+        <li>CSS3 (Flexbox y Grid)</li>
+        <li>Accesibilidad web (WCAG)</li>
+        <li>JavaScript básico</li>
+        <li>Control de versiones con Git y GitHub</li>
+      </ul>
+    </section>
+
+    <!-- SECCIÓN 4: proyectos -->
+    <section id="proyectos" aria-labelledby="titulo-proyectos">
+      <h2 id="titulo-proyectos">Proyectos</h2>
+      <div class="lista-proyectos">
+
+        <!--
+          Cada proyecto va en su propia tarjeta, como si fuera una nota
+          independiente que tiene sentido por sí sola.
+        -->
+        <article class="tarjeta-proyecto">
+          <h3>Página de presentación personal</h3>
+          <p>Este mismo sitio: un ejercicio de HTML5 semántico y accesible, sin frameworks.</p>
+          <a href="#" aria-label="Ver detalles del proyecto Página de presentación personal (enlace de ejemplo)">Ver detalles</a>
+        </article>
+
+        <article class="tarjeta-proyecto">
+          <h3>Lista de tareas</h3>
+          <p>Aplicación sencilla para organizar pendientes del día a día.</p>
+          <a href="#" aria-label="Ver detalles del proyecto Lista de tareas (enlace de ejemplo)">Ver detalles</a>
+        </article>
+
+        <article class="tarjeta-proyecto">
+          <h3>Calculadora de propinas</h3>
+          <p>Herramienta pequeña para practicar lógica con JavaScript.</p>
+          <a href="#" aria-label="Ver detalles del proyecto Calculadora de propinas (enlace de ejemplo)">Ver detalles</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: contacto -->
+    <section id="contacto" aria-labelledby="titulo-contacto">
+      <h2 id="titulo-contacto">Contacto</h2>
+      <p>
+        ¿Quieres escribirme? Completa el siguiente formulario, o hazlo
+        directo a
+        <a href="mailto:nestorrusinque.ml@academia.umb.edu.com">nestorrusinque.ml@academia.umb.edu.com</a>.
+      </p>
+
+      <!--
+        Cada campo tiene su etiqueta conectada directamente con la casilla donde
+        se escribe. No usé solo el texto de ejemplo dentro de la
+        casilla, porque ese texto desaparece al
+        escribir y no todos los lectores de pantalla lo anuncian igual.
+        Los campos obligatorios están marcados como tales, y el aviso de
+        debajo del correo queda relacionado con esa casilla para que se
+        lea junto con ella.
+      -->
+      <form class="formulario-contacto" action="#" method="post">
+        <fieldset>
+          <legend>Datos de contacto</legend>
+
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" required autocomplete="name">
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" required
+                   aria-describedby="ayuda-correo" autocomplete="email">
+            <p id="ayuda-correo" class="ayuda">No compartiré tu correo con nadie más.</p>
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+          </div>
+
+          <button type="submit">Enviar mensaje</button>
+        </fieldset>
+      </form>
+    </section>
+
+  </main>
+
+  <!--
+    El pie de la página, con los datos de cierre: quién la hizo, el año
+    y los enlaces a redes sociales.
+  -->
+  <footer class="site-footer">
+    <nav aria-label="Redes sociales">
+      <ul class="redes">
+        <li><a href="#" aria-label="Perfil de GitHub de Mauricio (enlace de ejemplo)">GitHub</a></li>
+        <li><a href="#" aria-label="Perfil de LinkedIn de Mauricio (enlace de ejemplo)">LinkedIn</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 Mauricio Rusinque. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>

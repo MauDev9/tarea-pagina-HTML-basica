@@ -1,0 +1,276 @@
+/*
+  styles.css
+  Aquí van los colores, la tipografía y los espacios de la página.
+
+  Algunas decisiones que tomé para que la página sea más fácil de
+  usar para todo el mundo:
+  1. Los colores de texto y fondo se eligieron para que se lean bien,
+     incluso para personas con baja visión.
+  2. Cuando alguien navega con el teclado (usando la tecla Tab), se
+     ve un contorno alrededor de lo que está seleccionado, para saber
+     en qué parte de la página está.
+  3. El enlace para saltar al contenido está oculto por defecto y
+     aparece solo cuando se selecciona con el teclado.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --color-texto: #1f2933;       /* gris muy oscuro, se lee bien sobre fondo blanco */
+  --color-fondo: #ffffff;
+  --color-primario: #1d4e73;    /* azul oscuro, se lee bien sobre fondo blanco */
+  --color-primario-hover: #163a56;
+  --color-superficie: #f4f7fa;
+  --color-borde: #cbd5df;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--color-texto);
+  background-color: var(--color-fondo);
+  line-height: 1.6;
+}
+
+/* --- Enlace para saltar al contenido: se ve solo al seleccionarlo con el teclado --- */
+/*
+  Oculta un texto de la vista, pero lo deja disponible para quienes usan
+  un lector de pantalla (es distinto a ocultarlo por completo). Lo uso
+  en títulos que hacen falta para que la página esté bien organizada,
+  pero que no hace falta mostrar porque ya se sobreentienden por el
+  título de arriba.
+*/
+.visualmente-oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  background: var(--color-primario);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  z-index: 100;
+  border-radius: 0 0 4px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+  top: 0;
+}
+
+/* --- Contorno visible al navegar con el teclado, para saber dónde estás --- */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-primario);
+  outline-offset: 2px;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.logo {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.site-header nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header nav a {
+  color: var(--color-primario);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-header nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+section {
+  margin-bottom: 3rem;
+}
+
+h1, h2, h3 {
+  color: var(--color-texto);
+  line-height: 1.25;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.foto-perfil {
+  border-radius: 50%;
+  border: 3px solid var(--color-borde);
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+}
+
+.boton,
+button[type="submit"] {
+  display: inline-block;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  border: none;
+  padding: 0.7rem 1.3rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.boton:hover,
+button[type="submit"]:hover {
+  background-color: var(--color-primario-hover);
+}
+
+aside {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-superficie);
+  border-left: 4px solid var(--color-primario);
+  border-radius: 4px;
+}
+
+aside h3 {
+  margin-top: 0;
+}
+
+.lista-habilidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-habilidades li {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+}
+
+.lista-proyectos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.tarjeta-proyecto {
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.tarjeta-proyecto h3 {
+  margin-top: 0;
+}
+
+.formulario-contacto fieldset {
+  border: 1px solid var(--color-borde);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.formulario-contacto legend {
+  font-weight: 700;
+  padding: 0 0.4rem;
+}
+
+.campo {
+  margin-bottom: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo label {
+  font-weight: 600;
+}
+
+.campo input,
+.campo textarea {
+  padding: 0.6rem;
+  border: 1px solid var(--color-borde);
+  border-radius: 6px;
+  font: inherit;
+  color: var(--color-texto);
+}
+
+.ayuda {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4b5966; /* gris medio, se sigue leyendo bien sobre fondo blanco */
+}
+
+.site-footer {
+  padding: 1.5rem;
+  background-color: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+  text-align: center;
+}
+
+.site-footer .redes {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.site-footer .redes a {
+  color: var(--color-primario);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.site-footer .redes a:hover {
+  text-decoration: underline;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 0.9rem;
+}
